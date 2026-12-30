@@ -9,6 +9,7 @@ int task2();
 int task3();
 int task4();
 int task5();
+int dz();
 
 int main()
 {
@@ -18,6 +19,7 @@ int main()
     task3();
     task4();
     task5();
+    dz();
     return 0;
 }
 
@@ -148,6 +150,34 @@ int task5()
     else
         printf("Первый байт не равен 1\n");
     printf("Числа равны, но их представление в памяти различается.\n");
+    return 0;
+}
+
+int dz()
+{
+    size_t a_st[2];
+    float a_f[2];
+    char a_c[2];
+    short int a_si[2];
+    unsigned short int a_usi[2];
+    int a_i[2];
+    unsigned char a_uc[2];
+    wchar_t a_wc[2];
+    long long int a_lli[2];
+    double a_d[2];
+    signed int a_sgi[2];
+    printf("\nДомашнее задание\n");
+    printf("size_t: %td байт\n", (char*)&a_st[1] - (char*)&a_st[0]);
+    printf("float: %td байт\n", (char*)&a_f[1] - (char*)&a_f[0]);
+    printf("char: %td байт\n", (char*)&a_c[1] - (char*)&a_c[0]);
+    printf("short int: %td байт\n", (char*)&a_si[1] - (char*)&a_si[0]);
+    printf("unsigned short int: %td байт\n", (char*)&a_usi[1] - (char*)&a_usi[0]);
+    printf("int: %td байт\n", (char*)&a_i[1] - (char*)&a_i[0]);
+    printf("unsigned char: %td байт\n", (char*)&a_uc[1] - (char*)&a_uc[0]);
+    printf("wchar_t: %td байт\n", (char*)&a_wc[1] - (char*)&a_wc[0]);
+    printf("long long int: %td байт\n", (char*)&a_lli[1] - (char*)&a_lli[0]);
+    printf("double: %td байт\n", (char*)&a_d[1] - (char*)&a_d[0]);
+    printf("signed int: %td байт\n", (char*)&a_sgi[1] - (char*)&a_sgi[0]);
     return 0;
 }
 
