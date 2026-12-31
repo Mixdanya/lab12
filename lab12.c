@@ -41,8 +41,8 @@ int task2()
     float PI = 3.14159f, * p1, * p2;
     p1 = p2 = &PI;
     printf("\nЗадание 2\n");
-    printf("По адресу p1=%p хранится *p1=%g\n", (void*)p1, *p1);
-    printf("По адресу p2=%p хранится *p2=%g\n", (void*)p2, *p2);
+    printf("По адресу p1=%p хранится *p1=%g\n", p1, *p1);
+    printf("По адресу p2=%p хранится *p2=%g\n", p2, *p2);
     printf("Оба указателя содержат адрес одной переменной PI.\n");
     return 0;
 }
@@ -52,52 +52,52 @@ int task3()
     printf("\nЗадание 3\n");
     int a_pi[2] = { 5, 10 }, * pi = &a_pi[0];
     printf("\nint:\n");
-    printf("До: %p, значение = %d\n", (void*)pi, *pi);
+    printf("До: %p, значение = %d\n", pi, *pi);
     pi++;
-    printf("После ++: %p, значение = %d\n", (void*)pi, *pi);
+    printf("После ++: %p, значение = %d\n", pi, *pi);
     printf("Смещение: %zu байт\n", sizeof(*pi));
     pi--;
-    printf("После --: %p, значение = %d\n", (void*)pi, *pi);
+    printf("После --: %p, значение = %d\n", pi, *pi);
     double a_pd[2] = { 5.0, 10.0 }, * pd = &a_pd[0];
     printf("\ndouble:\n");
-    printf("До: %p, значение = %g\n", (void*)pd, *pd);
+    printf("До: %p, значение = %g\n", pd, *pd);
     pd++;
-    printf("После ++: %p, значение = %g\n", (void*)pd, *pd);
+    printf("После ++: %p, значение = %g\n", pd, *pd);
     printf("Смещение: %zu байт\n", sizeof(*pd));
     pd--;
-    printf("После --: %p, значение = %g\n", (void*)pd, *pd);
+    printf("После --: %p, значение = %g\n", pd, *pd);
     char a_pc[2] = { 'A', 'B' }, * pc = &a_pc[0];
     printf("\nchar:\n");
-    printf("До: %p, значение = %c\n", (void*)pc, *pc);
+    printf("До: %p, значение = %c\n", pc, *pc);
     pc++;
-    printf("После ++: %p, значение = %c\n", (void*)pc, *pc);
+    printf("После ++: %p, значение = %c\n", pc, *pc);
     printf("Смещение: %zu байт\n", sizeof(*pc));
     pc--;
-    printf("После --: %p, значение = %c\n", (void*)pc, *pc);
+    printf("После --: %p, значение = %c\n", pc, *pc);
     long double a_pl[2] = { 5.0L, 10.0L }, * pl = &a_pl[0];
     printf("\nlong double:\n");
-    printf("До: %p, значение = %Lg\n", (void*)pl, *pl);
+    printf("До: %p, значение = %Lg\n", pl, *pl);
     pl++;
-    printf("После ++: %p, значение = %Lg\n", (void*)pl, *pl);
+    printf("После ++: %p, значение = %Lg\n", pl, *pl);
     printf("Смещение: %zu байт\n", sizeof(*pl));
     pl--;
-    printf("После --: %p, значение = %Lg\n", (void*)pl, *pl);
+    printf("После --: %p, значение = %Lg\n", pl, *pl);
     short unsigned int a_ps[2] = { 5, 10 }, * ps = &a_ps[0];
     printf("\nshort unsigned int:\n");
-    printf("До: %p, значение = %u\n", (void*)ps, (unsigned int)*ps);
+    printf("До: %p, значение = %u\n", ps, *ps);
     ps++;
-    printf("После ++: %p, значение = %u\n", (void*)ps, (unsigned int)*ps);
+    printf("После ++: %p, значение = %u\n", ps, *ps);
     printf("Смещение: %zu байт\n", sizeof(*ps));
     ps--;
-    printf("После --: %p, значение = %u\n", (void*)ps, (unsigned int)*ps);
+    printf("После --: %p, значение = %u\n", ps, *ps);
     _Bool a_pb[2] = { 0, 1 }, * pb = &a_pb[0];
     printf("\n_Bool:\n");
-    printf("До: %p, значение = %d\n", (void*)pb, *pb);
+    printf("До: %p, значение = %d\n", pb, *pb);
     pb++;
-    printf("После ++: %p, значение = %d\n", (void*)pb, *pb);
+    printf("После ++: %p, значение = %d\n", pb, *pb);
     printf("Смещение: %zu байт\n", sizeof(*pb));
     pb--;
-    printf("После --: %p, значение = %d\n", (void*)pb, *pb);
+    printf("После --: %p, значение = %d\n", pb, *pb);
     printf("Инкремент меняет адрес, а не значение переменной.\n");
     return 0;
 }
@@ -107,16 +107,16 @@ int task4()
     float array[10] = { 1.1f, 2.2f, 3.3f, 4.4f, 5.5f, 6.6f, 7.7f, 8.8f, 9.9f, 10.0f };
     float* ptr_a = array;
     printf("\nЗадание 4\n");
-    printf("array = %p\n", (void*)array);
-    printf("&array[0] = %p\n", (void*)&array[0]);
-    printf("&array = %p\n", (void*)&array);
-    printf("Начало: %p, %g\n", (void*)ptr_a, *ptr_a);
+    printf("array = %p\n", array);
+    printf("&array[0] = %p\n", &array[0]);
+    printf("&array = %p\n", &array);
+    printf("Начало: %p, %g\n", ptr_a, *ptr_a);
     ptr_a++;
-    printf("ptr_a++: %p, %g\n", (void*)ptr_a, *ptr_a);
+    printf("ptr_a++: %p, %g\n", ptr_a, *ptr_a);
     ptr_a = ptr_a + 4;
-    printf("ptr_a+4: %p, %g\n", (void*)ptr_a, *ptr_a);
+    printf("ptr_a+4: %p, %g\n", ptr_a, *ptr_a);
     ptr_a = ptr_a - 2;
-    printf("ptr_a-2: %p, %g\n", (void*)ptr_a, *ptr_a);
+    printf("ptr_a-2: %p, %g\n", ptr_a, *ptr_a);
     printf("Прямой проход с шагом 2:\n");
     for (ptr_a = array; ptr_a < array + 10; ptr_a += 2)
         printf("%g ", *ptr_a);
@@ -140,11 +140,11 @@ int task5()
     unsigned char* ptr = (unsigned char*)&test;
     printf("\nЗадание 5\n");
     printf("int: ");
-    print_bytes(&number, (int)sizeof(number));
+    print_bytes(&number, sizeof(number));
     printf("float: ");
-    print_bytes(&f, (int)sizeof(f));
+    print_bytes(&f, sizeof(f));
     printf("double: ");
-    print_bytes(&d, (int)sizeof(d));
+    print_bytes(&d, sizeof(d));
     if (*ptr == 1)
         printf("Порядок байтов: little-endian.\n");
     else
@@ -167,17 +167,17 @@ int dz()
     double a_d[2];
     signed int a_sgi[2];
     printf("\nДомашнее задание\n");
-    printf("size_t: %td байт\n", (char*)&a_st[1] - (char*)&a_st[0]);
-    printf("float: %td байт\n", (char*)&a_f[1] - (char*)&a_f[0]);
-    printf("char: %td байт\n", (char*)&a_c[1] - (char*)&a_c[0]);
-    printf("short int: %td байт\n", (char*)&a_si[1] - (char*)&a_si[0]);
-    printf("unsigned short int: %td байт\n", (char*)&a_usi[1] - (char*)&a_usi[0]);
-    printf("int: %td байт\n", (char*)&a_i[1] - (char*)&a_i[0]);
-    printf("unsigned char: %td байт\n", (char*)&a_uc[1] - (char*)&a_uc[0]);
-    printf("wchar_t: %td байт\n", (char*)&a_wc[1] - (char*)&a_wc[0]);
-    printf("long long int: %td байт\n", (char*)&a_lli[1] - (char*)&a_lli[0]);
-    printf("double: %td байт\n", (char*)&a_d[1] - (char*)&a_d[0]);
-    printf("signed int: %td байт\n", (char*)&a_sgi[1] - (char*)&a_sgi[0]);
+    printf("size_t: %d байт\n", (int)((char*)&a_st[1] - (char*)&a_st[0]));
+    printf("float: %d байт\n", (int)((char*)&a_f[1] - (char*)&a_f[0]));
+    printf("char: %d байт\n", (int)((char*)&a_c[1] - (char*)&a_c[0]));
+    printf("short int: %d байт\n", (int)((char*)&a_si[1] - (char*)&a_si[0]));
+    printf("unsigned short int: %d байт\n", (int)((char*)&a_usi[1] - (char*)&a_usi[0]));
+    printf("int: %d байт\n", (int)((char*)&a_i[1] - (char*)&a_i[0]));
+    printf("unsigned char: %d байт\n", (int)((char*)&a_uc[1] - (char*)&a_uc[0]));
+    printf("wchar_t: %d байт\n", (int)((char*)&a_wc[1] - (char*)&a_wc[0]));
+    printf("long long int: %d байт\n", (int)((char*)&a_lli[1] - (char*)&a_lli[0]));
+    printf("double: %d байт\n", (int)((char*)&a_d[1] - (char*)&a_d[0]));
+    printf("signed int: %d байт\n", (int)((char*)&a_sgi[1] - (char*)&a_sgi[0]));
     return 0;
 }
 
@@ -186,7 +186,7 @@ void print_bytes(void* ptr, int count)
     unsigned char* p = (unsigned char*)ptr;
     for (int i = 0; i < count; i++)
     {
-        printf("%02X ", (unsigned int)*p);
+        printf("%02X ", *p);
         p++;
     }
     printf("\n");
